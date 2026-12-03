@@ -41,27 +41,37 @@ class MainActivity : ComponentActivity() {
         // DEBUG ONLY: request an App Check token so the SDK creates its debug secret,
         // then show that secret for registration in the Firebase Console.
         if (BuildConfig.DEBUG) {
+            // Show the SDK-generated debug secret even when token exchange fails.
+            // An unregistered debug secret can itself cause the token request to fail,
+            // but the secret is still needed to register the device in Firebase Console.
+            val showDebugToken = { errorMessage: String? ->
+                val persistenceKey = FirebaseApp.getInstance().persistenceKey
+                val prefs = getSharedPreferences(
+                    "com.google.firebase.appcheck.debug.store.$persistenceKey",
+                    MODE_PRIVATE
+                )
+                val debugSecret = prefs.getString(
+                    "com.google.firebase.appcheck.debug.DEBUG_SECRET",
+                    null
+                )
+                AlertDialog.Builder(this)
+                    .setTitle("Firebase App Check Debug Token")
+                    .setMessage(
+                        if (!debugSecret.isNullOrBlank()) {
+                            "Register this exact token in Firebase Console > App Check > Manage debug tokens:\n\n$debugSecret"
+                        } else {
+                            "Debug token is not available yet.\n\n$errorMessage"
+                        }
+                    )
+                    .setPositiveButton("OK", null)
+                    .show()
+            }
+
             FirebaseAppCheck.getInstance().getAppCheckToken(false)
-                .addOnSuccessListener {
-                    val persistenceKey = FirebaseApp.getInstance().persistenceKey
-                    val prefs = getSharedPreferences(
-                        "com.google.firebase.appcheck.debug.store.$persistenceKey",
-                        MODE_PRIVATE
-                    )
-                    val debugSecret = prefs.getString(
-                        "com.google.firebase.appcheck.debug.DEBUG_SECRET",
-                        null
-                    )
-                    AlertDialog.Builder(this)
-                        .setTitle("Firebase App Check Debug Token")
-                        .setMessage(
-                            debugSecret ?: "Debug token was not found. Please reopen the app and retry."
-                        )
-                        .setPositiveButton("OK", null)
-                        .show()
-                }
+                .addOnSuccessListener { showDebugToken(null) }
                 .addOnFailureListener { error ->
-                    android.util.Log.e("AppCheckInit", "Could not generate debug token", error)
+                    android.util.Log.e("AppCheckInit", "Could not exchange App Check debug token", error)
+                    showDebugToken(error.localizedMessage)
                 }
         }
 
