@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "644806851618",
+    "project_id": "abid-ai-349a6",
+    "storage_bucket": "abid-ai-349a6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:644806851618:android:641143d249a4b43aa25e7b",
+        "android_client_info": {
+          "package_name": "com.aistudio.abidai.kxmpzq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9P5_y2Z-ZBwNmJiiBFqKPFtfQXZWQ3fc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
