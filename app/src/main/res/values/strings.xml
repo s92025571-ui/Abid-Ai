@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">ABID AI</string>
+    <string name="splash_welcome">Welcome to ABID AI</string>
+    <string name="splash_tagline">Multilingual Voice &amp; Gemini Assistant</string>
+    <string name="home_welcome_message">Hello! How can I help you today?</string>
+    <string name="home_subtitle">Speak or type in English, Urdu, Roman Urdu, or Punjabi</string>
+    <string name="input_placeholder">Message ABID AI...</string>
+    <string name="action_new_chat">New Chat</string>
+    <string name="action_history">Chat History</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_send">Send</string>
+    <string name="action_mic_start">Start voice input</string>
+    <string name="action_mic_stop">Stop listening</string>
+    <string name="action_hands_free">Hands-Free</string>
+    <string name="action_stop_hands_free">Stop Hands-Free</string>
+    <string name="action_stop_speaking">Stop</string>
+    <string name="action_replay">Replay</string>
+    <string name="action_mute">Mute voice</string>
+    <string name="action_unmute">Unmute voice</string>
+    <string name="action_retry">Retry</string>
+    <string name="hands_free_banner">Hands-free mode active while app is open</string>
+    <string name="listening_prompt">Listening… speak now</string>
+    <string name="history_empty_title">No saved conversations yet</string>
+    <string name="history_empty_subtitle">Start a voice or text chat with ABID AI and your conversations will appear here.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_clear_history">Clear Chat History</string>
+</resources>

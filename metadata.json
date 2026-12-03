@@ -1,0 +1,6 @@
+{
+  "name": "ABID AI",
+  "description": "Multilingual native Android AI assistant powered by Gemini via Firebase AI Logic with voice input and speech output in English, Urdu, Roman Urdu, and Punjabi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
