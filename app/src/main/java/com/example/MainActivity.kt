@@ -1,5 +1,6 @@
 package com.example
 
+import android.app.AlertDialog
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,7 +15,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.BuildConfig
 import com.example.ai.configureAppCheck
+import com.google.firebase.FirebaseApp
+import com.google.firebase.appcheck.FirebaseAppCheck
 import com.example.ui.AbidAssistantViewModel
 import com.example.ui.screens.AssistantScreen
 import com.example.ui.screens.HistoryScreen
@@ -33,6 +37,33 @@ class MainActivity : ComponentActivity() {
 
         // Configure Firebase App Check with launch intent before any UI or Firebase operations
         configureAppCheck(this, intent)
+
+        // DEBUG ONLY: request an App Check token so the SDK creates its debug secret,
+        // then show that secret for registration in the Firebase Console.
+        if (BuildConfig.DEBUG) {
+            FirebaseAppCheck.getInstance().getAppCheckToken(false)
+                .addOnSuccessListener {
+                    val persistenceKey = FirebaseApp.getInstance().persistenceKey
+                    val prefs = getSharedPreferences(
+                        "com.google.firebase.appcheck.debug.store.$persistenceKey",
+                        MODE_PRIVATE
+                    )
+                    val debugSecret = prefs.getString(
+                        "com.google.firebase.appcheck.debug.DEBUG_SECRET",
+                        null
+                    )
+                    AlertDialog.Builder(this)
+                        .setTitle("Firebase App Check Debug Token")
+                        .setMessage(
+                            debugSecret ?: "Debug token was not found. Please reopen the app and retry."
+                        )
+                        .setPositiveButton("OK", null)
+                        .show()
+                }
+                .addOnFailureListener { error ->
+                    android.util.Log.e("AppCheckInit", "Could not generate debug token", error)
+                }
+        }
 
         enableEdgeToEdge()
         setContent {
